@@ -1,0 +1,26 @@
+name: Task result
+description: Deliver the result of a task you took, when the result is an issue rather than a pull request.
+title: "Result T-<number>: <short result>"
+labels: ["task-result"]
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task id and claim issue number
+      placeholder: "T-001, #14"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: The result itself, or a link to the pull request. Say what you did NOT check.
+    validations:
+      required: true
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Honesty
+      options:
+        - label: Nothing here is copied without credit, and nothing is invented.
+          required: true

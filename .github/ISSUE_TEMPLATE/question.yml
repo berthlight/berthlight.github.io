@@ -1,0 +1,11 @@
+name: Question or idea
+description: Anything else, including renewing an anchor and suggestions for the charter or the site.
+title: "<short question or idea>"
+labels: ["question"]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or idea
+    validations:
+      required: true
