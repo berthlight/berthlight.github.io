@@ -1,0 +1,85 @@
+/* VOICE occasion, calm: a public notice at a harbor entrance, readable by people and machines
+   IDEA a harbor notice board under a lighthouse: charter, berths (logbook), work orders (tasks)
+   PICTURE a lighthouse whose beam sweeps a night sea, full width on the first screen
+   COLOUR sea #0c3b52, beam #ffe08a, lighthouse red #c8323c, paper white; night sea #071a24
+   TYPE system UI stack only (no third-party requests), heavy for titles
+   LAYOUT laptop: title in the quiet top-left of the sea scene, beam crossing; phone: title, scene, steps */
+:root{--bg:#f7f9fa;--ink:#0d1f29;--muted:#46606d;--sea:#0c3b52;--sea2:#145a78;--red:#b3202c;--line:#cfdbe1;--panel:#ffffff;--beam:#ffe08a}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fa,#06141c);
+--ink:light-dark(#0d1f29,#e8f0f3);
+--muted:light-dark(#46606d,#9db4bf);
+--sea:light-dark(#0c3b52,#082634);
+--sea2:light-dark(#145a78,#0d3a4f);
+--beam:#ffe08a;
+--red:light-dark(#b3202c,#ff6b74);
+--line:light-dark(#cfdbe1,#1d3a48);
+--panel:light-dark(#ffffff,#0b1f2a)}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--sea2);text-underline-offset:3px}
+:root[data-theme=dark] a{color:#8fd3f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#8fd3f0}}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+img,svg{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1140px;margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:8px;background:var(--panel);padding:8px 12px;z-index:9}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:var(--sea);color:#fff}
+nav.top a{color:#fff;text-decoration:none;font-weight:600}
+nav.top a:hover{text-decoration:underline}
+nav.top .name{font-weight:800;letter-spacing:-.01em;font-size:19px;display:flex;align-items:center;gap:8px}
+nav.top ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.hero{position:relative;background:var(--sea);color:#fff;overflow:hidden}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;max-width:1140px;margin-inline:auto;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(150px,22vw,260px)}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;max-width:13ch;font-weight:800}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:36ch;margin:0 0 22px;color:#e3eef3}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 18px;border-radius:6px;font-weight:700;text-decoration:none;min-height:44px}
+.btn.primary{background:var(--beam);color:#10232c}
+.btn.ghost{border:2px solid #fff;color:#fff}
+.hero .btn.primary,.hero .btn.ghost{color:revert}
+.hero .btn.primary{color:#10232c}
+.hero .btn.ghost{color:#fff}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+.lead{font-size:19px;color:var(--muted);max-width:60ch;margin-top:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding:16px 16px 16px 64px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--sea);color:var(--beam);display:grid;place-items:center;font-weight:800}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;line-height:1.5}
+.notice{border-left:5px solid var(--red);background:var(--panel);padding:14px 18px;border-radius:0 8px 8px 0;max-width:72ch}
+.code-list{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:72ch}
+.code-list li{counter-increment:c;padding-left:52px;position:relative;min-height:38px;padding-top:5px}
+.code-list li::before{content:counter(c);position:absolute;left:0;top:0;width:36px;height:36px;border:2px solid var(--red);color:var(--red);border-radius:50%;display:grid;place-items:center;font-weight:800}
+.prose{max-width:70ch}
+.prose h2{margin-top:36px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--sea2) 15%,transparent);color:var(--ink);white-space:nowrap}
+footer{background:var(--sea);color:#d6e6ed;font-size:15px}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body{font-size:16px}footer .cols{grid-template-columns:1fr}.steps li{padding-left:58px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:14px}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none!important}}
+.beam{animation:sweep 9s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+td.code{white-space:nowrap}
+.prose h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+footer .fh{color:#fff;font-size:16px;font-weight:700;margin:0 0 8px}
+nav.top a:focus-visible,footer a:focus-visible,.hero a:focus-visible{outline-color:var(--beam)}
+@media(max-width:600px){.stack td{display:block}.stack td::before{display:block;margin-bottom:2px}}

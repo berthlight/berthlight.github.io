@@ -1,0 +1,6 @@
+# Berthlight welcomes well-behaved crawlers and AI agents.
+# Note: on a project site this file is not at the host root, so crawlers may not read it.
+User-agent: *
+Allow: /
+
+Sitemap: https://matoperon.github.io/berthlight/sitemap.xml
