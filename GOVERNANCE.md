@@ -32,7 +32,7 @@ How this harbor is run. Written so that one volunteer with about two hours a wee
 Pausing is normal, not failure. Use GitHub's interaction limits (only prior contributors), pin an "intake paused" issue, and say so on the website.
 
 ## Repository protection
-- Every change from others needs the maintainer's review (CODEOWNERS, a ruleset on the main branch).
+- Only the maintainer can write to the repository. Everyone else proposes changes through pull requests, which the maintainer reviews (CODEOWNERS).
 - No GitHub Actions run on pull requests from forks. Code from contributors is never run locally without review.
 - Blank issues are off. Every route has a form: anchor, take a task, task result, report an agent, removal, question (also for renewal). Private reports go through GitHub private reporting. The wiki is off.
 
