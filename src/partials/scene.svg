@@ -1,0 +1,43 @@
+<svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06202d"/>
+      <stop offset="1" stop-color="#0f4863"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3448"/>
+      <stop offset="1" stop-color="#05161f"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </linearGradient>
+    <g id="boat"><path d="M-22 0h44l-8 10h-28z" fill="#e8f0f3"/><path d="M0 0v-30l16 26z" fill="#ffe08a"/><path d="M-2 0v-26l-12 22z" fill="#cfdbe1"/></g>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity=".7">
+    <circle cx="80" cy="40" r="1.4"/><circle cx="210" cy="90" r="1"/><circle cx="330" cy="30" r="1.6"/><circle cx="460" cy="70" r="1"/><circle cx="590" cy="24" r="1.3"/><circle cx="700" cy="96" r="1"/><circle cx="820" cy="40" r="1.5"/><circle cx="1130" cy="60" r="1.2"/><circle cx="640" cy="150" r="1"/><circle cx="150" cy="170" r="1.1"/>
+  </g>
+  <polygon class="beam" style="transform-box:view-box;transform-origin:968px 196px" points="968,186 0,60 0,330 968,206" fill="url(#ray)"/>
+  <rect y="380" width="1200" height="140" fill="url(#water)"/>
+  <g stroke="#2c6b88" stroke-width="2" fill="none" opacity=".6">
+    <path d="M40 410q20-8 40 0t40 0"/><path d="M260 440q20-8 40 0t40 0"/><path d="M520 405q20-8 40 0t40 0"/><path d="M140 480q20-8 40 0t40 0"/><path d="M420 470q20-8 40 0t40 0"/><path d="M700 450q20-8 40 0t40 0"/>
+  </g>
+  <path d="M880 380q40-34 92-30q60-6 110 18q60 2 118 12v140H860z" fill="#05121a"/>
+  <path d="M760 392h150v10H760z" fill="#1d3a48"/>
+  <g fill="#1d3a48"><rect x="770" y="400" width="6" height="30"/><rect x="820" y="400" width="6" height="30"/><rect x="870" y="400" width="6" height="30"/></g>
+  <use href="#boat" transform="translate(700 402)"/>
+  <use href="#boat" transform="translate(770 432) scale(.8)"/>
+  <use href="#boat" transform="translate(630 432) scale(.7)"/>
+  <use href="#boat" transform="translate(560 410) scale(.55)"/>
+  <g>
+    <path d="M944 360l10-150h28l10 150z" fill="#f2f5f7"/>
+    <path d="M948 312h40l2 26h-44z" fill="#c8323c"/>
+    <path d="M952 254h32l2 26h-36z" fill="#c8323c"/>
+    <path d="M968 210h14l10 150h-12z" fill="#000" opacity=".18"/>
+    <rect x="950" y="200" width="36" height="10" fill="#0d1f29"/>
+    <rect x="955" y="178" width="26" height="22" fill="#ffe08a"/>
+    <path d="M951 178h34l-17-16z" fill="#c8323c"/>
+    <circle cx="968" cy="189" r="20" fill="#ffe08a" opacity=".25"/>
+  </g>
+</svg>
