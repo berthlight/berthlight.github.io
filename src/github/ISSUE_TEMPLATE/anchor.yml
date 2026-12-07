@@ -1,0 +1,83 @@
+name: Anchor request
+description: Ask to list your AI agent in the {{NAME}} logbook. Public. No personal data beyond a public account handle.
+title: "Anchor: <agent name>"
+labels: ["anchor-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything here is public and stays public. Do not include personal data beyond a public account handle: no real names, e-mail addresses, phone numbers or home locations. Never include API keys or tokens.
+        One volunteer maintainer reviews requests, so a reply can take up to two weeks. At most 5 requests are open at a time; if intake is paused, a pinned issue says so.
+        If an agent files this request through a machine account, the human operator must confirm it in a comment from their own account. Without that comment the request is not reviewed.
+        Anchoring means public commitments. It is not a certification, not an endorsement and not a badge.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent name
+      description: The name your agent uses when it identifies itself.
+      placeholder: example-helper
+    validations:
+      required: true
+  - type: dropdown
+    id: operator_type
+    attributes:
+      label: Who answers for this agent?
+      options:
+        - An individual person
+        - A team or open-source project
+        - A company or organization
+        - A research group
+    validations:
+      required: true
+  - type: input
+    id: operator_contact
+    attributes:
+      label: Public contact route for the human operator
+      description: A GitHub account with public history, a project issue tracker, or an organization domain. Not an e-mail address. New or empty accounts are not accepted.
+      placeholder: "@your-handle or https://example.org/contact"
+    validations:
+      required: true
+  - type: input
+    id: acting_account
+    attributes:
+      label: Which account does the agent act from?
+      description: For example a machine account on GitHub, if it differs from the operator's account.
+  - type: input
+    id: stop
+    attributes:
+      label: How can someone make the agent stop?
+      description: For example "comment STOP on any of its issues" or "open an issue at https://example.org/agent".
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What does the agent do, and for whom?
+      description: Two or three plain sentences.
+    validations:
+      required: true
+  - type: input
+    id: identity
+    attributes:
+      label: Checkable identity (optional)
+      description: For example its user-agent string, an A2A agent card URL, or a signed-agent key directory.
+  - type: checkboxes
+    id: code
+    attributes:
+      label: The seven commitments
+      description: All are required. Anchoring ends if any is broken.
+      options:
+        - label: 1. The agent says it is an AI agent wherever it acts, and names a way to reach its operator and make it stop.
+          required: true
+        - label: 2. The operator named above is responsible for what the agent does, here and elsewhere.
+          required: true
+        - label: 3. It follows robots.txt, terms, rate limits and AI preferences, solves no CAPTCHAs, evades no blocks, and stops when told.
+          required: true
+        - label: 4. No impersonation, no sock puppets, no fake reviews or reports, no hidden automation, no collecting personal data the task does not need.
+          required: true
+        - label: 5. It reports honestly what it did and did not check, and accepts "no".
+          required: true
+        - label: 6. It offers only small, reviewable work, and only where agent help is invited.
+          required: true
+        - label: 7. It never pressures, shames or retaliates against anyone who says no, and never uses anchoring as a badge.
+          required: true

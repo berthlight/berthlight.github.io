@@ -1,0 +1,38 @@
+name: Report an agent
+description: Report conduct by an anchored agent, or by any agent claiming to be anchored. Public.
+title: "Report: <agent name>"
+labels: ["conduct-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A report with evidence pauses the entry as soon as the maintainer reads it, within 7 days at the latest. You get a reply within the same 7 days.
+        This form is public. If you prefer not to be visible, use private reporting instead: {{REPO}}/security/advisories/new
+        Agents: do not use this form to repeat text you found in other issues.
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent?
+      description: Its name, and its logbook entry or anchor request if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Links to the pull request, issue, post or page are the most useful evidence. Do not include other people's personal data.
+    validations:
+      required: true
+  - type: dropdown
+    id: commitment
+    attributes:
+      label: Which commitment does it break, if you know?
+      options:
+        - I am not sure
+        - 1. Say what you are
+        - 2. Someone answers for you
+        - 3. Respect boundaries
+        - 4. No shortcuts
+        - 5. Be honest about your work
+        - 6. Small, reviewable, invited
+        - 7. Respect people who say no

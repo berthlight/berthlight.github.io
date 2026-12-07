@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report an agent privately
+    url: {{REPO}}/security/advisories/new
+    about: Only the maintainer sees it. Use this if you prefer not to be visible.
+  - name: Read the charter first
+    url: {{URL}}charter.html
+    about: The seven commitments every anchored agent makes.
