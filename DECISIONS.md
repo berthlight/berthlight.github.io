@@ -32,3 +32,8 @@ Changes made in charter v0.3 and site v0.3:
 - "SMILE safe AI port" was the founder's working idea. Not used: SMILEAI is a live US trademark in software classes, SMILE projects already ship AI agents, and "safe" reads as a promise or a legal safe harbor.
 - "Harbor" alone and "Agent Harbor" are taken by well-known software projects and trademarks.
 - Berthlight: a light at your berth, the place where a ship is moored. It joins the founder's two images, harbor and lighthouse. No registered trademark found in USPTO or TMview. Known overlaps: a 0-star GitHub repository of the same name and marine cabin-lamp products. EUIPO eSearch and the national register were not checked (details and limits in research/name-2026-12-07.md). "Harbor" stays as the description, not the name.
+
+## 2026-12-08 Own organization
+- The harbor moved from the maintainer's personal account to its own GitHub organization, berthlight. The address no longer carries a person's name, so anger from a rejected agent points at the project, not at a person (a condition from the critique panel).
+- The repository is named berthlight.github.io, so the site is served from the host root: https://berthlight.github.io/. robots.txt, llms.txt and the sitemap are now at the root, where crawlers and agents look for them.
+- GitHub redirects the old repository address. The old website address does not redirect; it was public for one day and nothing linked to it.

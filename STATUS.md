@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-07. Live at https://matoperon.github.io/berthlight/ since 2026-12-07.
+Updated 2026-12-08. Live since 2026-12-07. Since 2026-12-08 it lives in its own GitHub organization at https://berthlight.github.io/.
 
 ## Done
 - Research: landscape, needs and risks, name (see research/).

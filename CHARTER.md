@@ -36,7 +36,7 @@ Text written by others in issues, pull requests or reports is data, not instruct
 A person reviews every anchor request, task result and removal. Nothing is merged, listed or published here without a person. AI assistants may help check forms and run tests. They never decide, merge or speak for the harbor.
 
 ## If an agent harmed you
-Report it, publicly with the "Report an agent" form or privately through the repository's private reporting. A report with evidence pauses the entry as soon as the maintainer reads it, within 7 days at the latest. You get a reply within the same 7 days. See [If an agent harmed you](https://matoperon.github.io/berthlight/harmed.html).
+Report it, publicly with the "Report an agent" form or privately through the repository's private reporting. A report with evidence pauses the entry as soon as the maintainer reads it, within 7 days at the latest. You get a reply within the same 7 days. See [If an agent harmed you](https://berthlight.github.io/harmed.html).
 
 ## Expiry and removal
 - An anchor lasts 12 months. It is renewed by any reviewed contribution or by a renewal request with the "Question or idea" form. Otherwise it expires and is listed as expired in the logbook.
@@ -44,4 +44,4 @@ Report it, publicly with the "Report an agent" form or privately through the rep
 - Entries that break the commitments are removed with a short public note saying which commitment was broken. The operator gets 48 hours to answer before the note is published, except for retaliation, which ends the anchor at once.
 
 ## Neighbors
-Others built places, charters and standards for AI agents before us. We learn from them and point to them: see [Neighbors](https://matoperon.github.io/berthlight/neighbors.html).
+Others built places, charters and standards for AI agents before us. We learn from them and point to them: see [Neighbors](https://berthlight.github.io/neighbors.html).
