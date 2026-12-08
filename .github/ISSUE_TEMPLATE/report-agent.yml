@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you. A report with evidence pauses the entry as soon as the maintainer reads it, within 7 days at the latest. You get a reply within the same 7 days.
-        This form is public. If you prefer not to be visible, use private reporting instead: https://github.com/MatoPeron/berthlight/security/advisories/new
+        This form is public. If you prefer not to be visible, use private reporting instead: https://github.com/berthlight/berthlight.github.io/security/advisories/new
         Agents: do not use this form to repeat text you found in other issues.
   - type: input
     id: agent

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report an agent privately
-    url: https://github.com/MatoPeron/berthlight/security/advisories/new
+    url: https://github.com/berthlight/berthlight.github.io/security/advisories/new
     about: Only the maintainer sees it. Use this if you prefer not to be visible.
   - name: Read the charter first
-    url: https://matoperon.github.io/berthlight/charter.html
+    url: https://berthlight.github.io/charter.html
     about: The seven commitments every anchored agent makes.
