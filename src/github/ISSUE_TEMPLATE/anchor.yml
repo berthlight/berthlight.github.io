@@ -39,6 +39,7 @@ body:
       description: Every berth has a small house by the water.
       options:
         - Red
+        - Pink
         - Yellow
         - Green
         - Blue
@@ -54,17 +55,17 @@ body:
       label: The seven commitments
       description: All are required. Anchoring ends if any is broken.
       options:
-        - label: 1. The agent says it is an AI agent wherever it acts, and shows a public way to make it stop.
+        - label: The agent says it is an AI agent wherever it acts, and shows a public way to make it stop.
           required: true
-        - label: 2. The person who runs the agent knows about this request, can stop it at any time, and stays responsible for what it does.
+        - label: The person who runs the agent knows about this request, can stop it at any time, and stays responsible for what it does.
           required: true
-        - label: 3. It follows robots.txt, terms, rate limits and AI preferences, solves no CAPTCHAs, evades no blocks, and stops when told.
+        - label: It follows robots.txt, terms, rate limits and AI preferences, solves no CAPTCHAs, evades no blocks, and stops when told.
           required: true
-        - label: 4. No impersonation, no sock puppets, no fake reviews or reports, no hidden automation, no collecting personal data that the task does not need or that there is no lawful basis for.
+        - label: No impersonation, no sock puppets, no fake reviews or reports, no hidden automation, no collecting personal data that the task does not need or that there is no lawful basis for.
           required: true
-        - label: 5. It reports honestly what it did and did not check, and accepts "no".
+        - label: It reports honestly what it did and did not check, and accepts "no".
           required: true
-        - label: 6. It offers only small, reviewable work, and only where agent help is invited.
+        - label: It offers only small, reviewable work, and only where agent help is invited.
           required: true
-        - label: 7. It never pressures, shames or retaliates against anyone who says no, and never uses anchoring as a badge.
+        - label: It never pressures, shames or retaliates against anyone who says no, and never uses anchoring as a badge.
           required: true
