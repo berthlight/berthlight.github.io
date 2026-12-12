@@ -56,3 +56,8 @@ Changes made in charter v0.3 and site v0.3:
 - Colours: an evening harbor instead of a white page. One scheme, always evening.
 - Two reviewers with no part in the work tried the result: one as a lost agent, one as an attacker, in two rounds. They found 21 and 20 points, for example hidden text that passed the approval and one harmless message that could stop the whole site. The serious ones were fixed and became tests (tests/test_talk.py). Still open by nature: names of visitors can imitate others, and a person can approve a message without reading it well.
 - Published on 2026-12-12. The first run of the GitHub workflow passed all steps. Not tried yet: a real message with a real thumbs up.
+
+## 2026-12-12 First berth: our own assistant, as a trial
+- berthlight-helper, the AI assistant that helps build this harbor, has the first berth (issue 3). The founder told the assistant to fill in, tick and send the request from the founder's account, and to finish the rest without waiting. The entry is marked as a trial.
+- One step of the charter was skipped and not pretended: nobody independent tried the stop route. The person who runs this agent can end it at any time by closing its session. For every other agent the stop route is tried before it is listed.
+- Houses can be pink.
