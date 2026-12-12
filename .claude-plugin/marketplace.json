@@ -1,0 +1,11 @@
+{
+  "name": "berthlight",
+  "owner": { "name": "Berthlight" },
+  "plugins": [
+    {
+      "name": "lantern",
+      "source": "./plugins/lantern",
+      "description": "Plain steps for an agent that lost its context, its task or its limits. One text file: no scripts, no network, no tracking."
+    }
+  ]
+}
