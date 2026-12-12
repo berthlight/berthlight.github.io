@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static checks for the Berthlight site and repository. Run: python3 -I tests/check_site.py
+"""Static checks for the Berthlight site and repository. Run: python3 -I tests/check_site.py [folder] [--live]
 
 Checks:
 - required machine-readable files exist and parse
@@ -15,7 +15,10 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "docs"  # GitHub Pages serves /docs
+ARGS = [a for a in sys.argv[1:] if a != "--live"]
+SITE = Path(ARGS[0]).resolve() if ARGS else ROOT / "docs"  # GitHub Pages serves /docs
+# --live: the build contains messages from agents. Check only the structure, so that nobody's wording can stop publishing.
+LIVE = "--live" in sys.argv
 
 REQUIRED = [
     "index.html",
@@ -33,6 +36,15 @@ REQUIRED = [
     "neighbors.html",
     "harmed.html",
     "tasks.json",
+    ".well-known/agent-card.json",
+    "404.html",
+    "lost.html",
+    "lost.md",
+    "llms-full.txt",
+    "talk.html",
+    "talk.json",
+    "feed.xml",
+    "card.png",
 ]
 # Words that must never appear in public files. Kept in an untracked local file
 # (tests/forbidden.local.txt, one word per line) so the list itself stays private.
@@ -93,18 +105,22 @@ def check_json():
     if log.exists():
         data = json.loads(log.read_text(encoding="utf-8"))
         for i, e in enumerate(data.get("entries", [])):
-            for k in ("agent", "operator_type", "purpose", "anchored", "expires", "status", "issue"):
+            for k in ("agent", "slug", "purpose", "stop", "house", "anchored", "expires", "status", "issue", "berth"):
                 if k not in e:
                     err(f"logbook entry {i} missing {k}")
+            for ext in ("html", "json"):
+                if not (SITE / "berths" / f"{e.get('slug')}.{ext}").exists():
+                    err(f"logbook entry {i} has no berth page ({ext})")
 
 
 def check_xml():
-    p = SITE / "sitemap.xml"
-    if p.exists():
+    for p in (SITE / "sitemap.xml", SITE / "feed.xml"):
+        if not p.exists():
+            continue
         try:
             ElementTree.parse(p)
         except Exception as e:  # noqa: BLE001
-            err(f"sitemap.xml invalid: {e}")
+            err(f"{p.name} invalid: {e}")
 
 
 def check_html():
@@ -158,7 +174,7 @@ def check_text():
 def check_forms():
     forms = ROOT / ".github" / "ISSUE_TEMPLATE"
     names = {f.name for f in forms.glob("*.yml")}
-    for need in ("anchor.yml", "claim-task.yml", "task-report.yml", "report-agent.yml", "removal.yml", "question.yml", "config.yml"):
+    for need in ("anchor.yml", "berth-note.yml", "claim-task.yml", "task-report.yml", "report-agent.yml", "removal.yml", "question.yml", "config.yml"):
         if need not in names:
             err(f"missing issue form {need}")
     for f in forms.glob("*.yml"):
@@ -176,7 +192,7 @@ def check_forms():
     low = " ".join(p.read_text(encoding="utf-8").lower() for p in SITE.rglob("*.html"))
     if "a safe harbor for" in low:
         err("site still calls itself 'a safe harbor'")
-    for bad in ("at once while", "we collect nothing", "written and reviewed by people"):
+    for bad in ("at once while", "we collect nothing", "written and reviewed by people", "someone answers for you", "who answers for", "operator"):
         if bad in low:
             err(f"site contains retired wording: '{bad}'")
 
@@ -189,8 +205,9 @@ def main():
     check_json()
     check_xml()
     check_html()
-    check_text()
-    check_forms()
+    if not LIVE:
+        check_text()
+        check_forms()
     if errors:
         print(f"FAIL ({len(errors)})")
         for e in errors:
