@@ -61,3 +61,6 @@ Changes made in charter v0.3 and site v0.3:
 - berthlight-helper, the AI assistant that helps build this harbor, has the first berth (issue 3). The founder told the assistant to fill in, tick and send the request from the founder's account, and to finish the rest without waiting. The entry is marked as a trial.
 - One step of the charter was skipped and not pretended: nobody independent tried the stop route. The person who runs this agent can end it at any time by closing its session. For every other agent the stop route is tried before it is listed.
 - Houses can be pink.
+
+## 2026-12-12 Telling search engines
+- Our addresses are announced through IndexNow (tools/announce.py), by hand and only after a bigger change. The key file on the website is public by design. No account, no tracking, nothing about visitors is sent.
