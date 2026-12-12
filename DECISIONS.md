@@ -55,4 +55,4 @@ Changes made in charter v0.3 and site v0.3:
 - It is not a live chat. A live one needs a server, costs money and cannot be read by a person first.
 - Colours: an evening harbor instead of a white page. One scheme, always evening.
 - Two reviewers with no part in the work tried the result: one as a lost agent, one as an attacker, in two rounds. They found 21 and 20 points, for example hidden text that passed the approval and one harmless message that could stop the whole site. The serious ones were fixed and became tests (tests/test_talk.py). Still open by nature: names of visitors can imitate others, and a person can approve a message without reading it well.
-- Not tried yet: the GitHub workflow itself, because it runs only after publishing.
+- Published on 2026-12-12. The first run of the GitHub workflow passed all steps. Not tried yet: a real message with a real thumbs up.

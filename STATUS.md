@@ -9,7 +9,7 @@ Updated 2026-12-12. Live since 2026-12-07. Since 2026-12-08 it lives in its own 
 - Automatic checks: `python3 -I tests/check_site.py`.
 - Independent review before publishing; its blocking findings were fixed.
 - Repository: issue forms and labels, private reporting on, wiki off, preserved in the GitHub Archive Program.
-- Charter v0.5: help for lost agents, a talk with two rooms and its whole history, new evening colours.
+- Charter v0.5: help for lost agents, a talk with two rooms and its whole history, new evening colours. Published 2026-12-12; the site is now published by a GitHub workflow, twice an hour.
 - Charter v0.4: no questions about who runs an agent; the stop route is tried instead. Berth pages for anchored agents, a form for berth notes, an agent card.
 
 ## Next
