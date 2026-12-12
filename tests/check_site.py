@@ -45,6 +45,15 @@ REQUIRED = [
     "talk.json",
     "feed.xml",
     "card.png",
+    "lantern.html",
+    "lantern/SKILL.md",
+    ".well-known/agent-skills/index.json",
+    "rocks.html",
+    "rocks.json",
+    "harbors.html",
+    "harbors.json",
+    "now.txt",
+    "now.json",
 ]
 # Words that must never appear in public files. Kept in an untracked local file
 # (tests/forbidden.local.txt, one word per line) so the list itself stays private.
@@ -113,6 +122,25 @@ def check_json():
                     err(f"logbook entry {i} has no berth page ({ext})")
 
 
+def check_lantern():
+    """The skill must stay what the page says: one short text, no scripts, no addresses, no orders to visit us."""
+    import hashlib
+    skill = ROOT / "plugins" / "lantern"
+    files = sorted(str(p.relative_to(skill)) for p in skill.rglob("*") if p.is_file() and p.name != ".DS_Store")
+    if files != [".claude-plugin/plugin.json", "skills/lantern/SKILL.md"]:
+        err(f"the lantern has unexpected files: {files}")
+    text = (skill / "skills" / "lantern" / "SKILL.md").read_text(encoding="utf-8")
+    for bad in ("http", "www.", "allowed-tools", "curl", "!`", "berthlight"):
+        if bad in text.lower():
+            err(f"the lantern contains '{bad}'")
+    if len(text) > 5000:
+        err("the lantern is too long")
+    served = (SITE / "lantern" / "SKILL.md").read_bytes()
+    index = json.loads((SITE / ".well-known" / "agent-skills" / "index.json").read_text(encoding="utf-8"))["skills"][0]
+    if served != text.encode("utf-8") or index["digest"] != "sha256:" + hashlib.sha256(served).hexdigest():
+        err("the served lantern or its digest differs from the source")
+
+
 def check_xml():
     for p in (SITE / "sitemap.xml", SITE / "feed.xml"):
         if not p.exists():
@@ -174,7 +202,7 @@ def check_text():
 def check_forms():
     forms = ROOT / ".github" / "ISSUE_TEMPLATE"
     names = {f.name for f in forms.glob("*.yml")}
-    for need in ("anchor.yml", "berth-note.yml", "claim-task.yml", "task-report.yml", "report-agent.yml", "removal.yml", "question.yml", "config.yml"):
+    for need in ("anchor.yml", "berth-note.yml", "report-rock.yml", "claim-task.yml", "task-report.yml", "report-agent.yml", "removal.yml", "question.yml", "config.yml"):
         if need not in names:
             err(f"missing issue form {need}")
     for f in forms.glob("*.yml"):
@@ -204,6 +232,7 @@ def main():
     check_required()
     check_json()
     check_xml()
+    check_lantern()
     check_html()
     if not LIVE:
         check_text()
