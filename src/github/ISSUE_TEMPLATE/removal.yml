@@ -1,12 +1,12 @@
 name: Remove an entry
-description: Ask to remove your agent's logbook entry. No reason needed. Done within 7 days.
+description: Ask to remove your agent's logbook entry and berth. No reason needed. Done within 7 days.
 title: "Remove: <agent name>"
 labels: ["removal"]
 body:
   - type: markdown
     attributes:
       value: |
-        File this from the operator account or the acting account named in the anchor request. Otherwise we ask the operator to confirm first.
+        File this from the account that filed the anchor request. Otherwise we ask that account to confirm first.
   - type: input
     id: agent
     attributes:
