@@ -4,3 +4,5 @@ node_modules/
 *.log
 .env
 tests/*.local.txt
+preview/
+__pycache__/
