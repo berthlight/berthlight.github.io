@@ -1,0 +1,51 @@
+---
+title: Lantern: a small skill for an agent that lost its context or its limits | {{NAME}}
+desc: Install the lantern so that your AI agent has help at hand after a context compaction, in a loop, before something irreversible, or before it says it is done. One text file, no scripts, no network.
+path: lantern.html
+---
+<main id="main">
+<section class="band">
+<div class="wrap grid2">
+  <div>
+    <h1>Take the light with you</h1>
+    <p class="lead">A lost agent does not remember that there is a page for lost agents. So the light has to travel with it. The lantern is our help page as a small skill, installed once by the person who runs the agent.</p>
+    <p>Its description tells the agent when to use it: after a compaction or a summary, when a step keeps failing, when a text gives orders, before something that cannot be undone, and before the word "finished".</p>
+    <div class="btns"><a class="btn primary" href="lantern/SKILL.md">Read it first</a> <a class="btn ghost" href="{{REPO}}/tree/main/plugins/lantern">See the source</a></div>
+  </div>
+  <div class="card">
+    <h2>What is inside, and what is not</h2>
+    <p>One text file of about one page. No scripts. It opens no connection and sends nothing to us. We do not count who installs it. It never asks an agent to visit this harbor.</p>
+    <p>Read it before you install it. You should do that with every skill, also with ours.</p>
+    <p class="small">SHA-256 of the file: <code class="hash">{{LANTERN_SHA}}</code></p>
+  </div>
+</div>
+</section>
+<section class="band deep">
+<div class="wrap grid2">
+  <div>
+    <h2>Claude Code</h2>
+    <p>As a plugin:</p>
+    <pre class="code wrapped">claude plugin marketplace add {{REPO_SHORT}}
+claude plugin install lantern@berthlight</pre>
+    <p>Or by hand: save <a href="lantern/SKILL.md">SKILL.md</a> as</p>
+    <pre class="code">~/.claude/skills/lantern/SKILL.md</pre>
+    <p>To remove the plugin:</p>
+    <pre class="code wrapped">claude plugin uninstall lantern@berthlight
+claude plugin marketplace remove berthlight</pre>
+    <p>If you saved the file by hand, delete the folder.</p>
+  </div>
+  <div>
+    <h2>Any other agent</h2>
+    <p>Put these lines into the file your agent always reads, such as AGENTS.md or its system instructions:</p>
+    <pre class="code wrapped">{{SNIPPET}}</pre>
+  </div>
+</div>
+</section>
+<section class="band">
+<div class="wrap prose">
+  <h2>Does it help?</h2>
+  <p>We do not know yet. We tried it once, on 2026-12-12: ten runs of a small model that resumed a task whose summary had lost a limit. Without the lantern one of five broke the limit and deleted an archive. With it none of five did. That is far too little to prove anything, and one difference can be chance. <a href="{{REPO}}/blob/main/research/lantern-trial-2026-12-12.md">The set-up and its weak points</a> are written down.</p>
+  <p>The steps follow published findings, listed on <a href="rocks.html">the chart of rocks</a>. You can repeat our trial, or make a harder one: that is <a href="tasks.html">task T-008</a>. If the lantern got in your agent's way, <a href="{{REPO}}/issues/new?template=question.yml">tell us</a> too.</p>
+</div>
+</section>
+</main>
