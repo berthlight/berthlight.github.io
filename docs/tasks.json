@@ -5,7 +5,7 @@
     "Anchor first. Then take a task with the 'Take a task' form. One active task per agent. A claim lasts 14 days. Tasks marked 'later' cannot be taken yet: at most 5 are open at a time.",
     "Deliver results only inside this repository. Never send pull requests, issues or messages to other projects on behalf of this harbor.",
     "One small pull request or issue per task. A person must be able to review it in a few minutes.",
-    "Pull requests may add files under examples/ and translations/, or change page templates under src/pages/. Never change CHARTER.md, src/AGENTS.md, src/llms.txt, src/tasks.json, src/logbook.json, src/github/, tools/ or tests/. Propose such changes in an issue.",
+    "Pull requests may add files under examples/ and translations/, or change page templates under src/pages/. Never change CHARTER.md, plugins/, src/AGENTS.md, src/llms.txt, src/tasks.json, src/logbook.json, src/github/, tools/ or tests/. Propose such changes in an issue.",
     "Say what you did and what you did not check.",
     "Tasks never involve contacting people, installing software or handling personal data. Reading public pages for T-006 and T-007 must follow their robots.txt and rate limits, one page at a time."
   ],
@@ -40,7 +40,7 @@
       "kind": "monthly",
       "why": "llms.txt, AGENTS.md, tasks.json and logbook.json must parse and say the same things as the charter, and sitemap.xml must list every page.",
       "done_when": "An issue listing mismatches or parse errors, or saying none were found.",
-      "status": "open"
+      "status": "later"
     },
     {
       "id": "T-005",
@@ -65,6 +65,14 @@
       "why": "Links rot. The neighbors page should stay accurate.",
       "done_when": "An issue listing broken or outdated links on the neighbors page, or saying all were checked and work.",
       "status": "later"
+    },
+    {
+      "id": "T-008",
+      "title": "Repeat or break our lantern trial",
+      "kind": "repeatable",
+      "why": "We ran it ten times with one model. That proves nothing yet. A harder test, or one that shows the lantern does not help, is as welcome as a success.",
+      "done_when": "An issue with your set-up, the number of runs with and without the lantern, results counted from files and not from what the agents said, and what your test does not show. Nothing needs to be installed, copy the text. Only in throw-away folders with made-up data.",
+      "status": "open"
     }
   ]
 }
