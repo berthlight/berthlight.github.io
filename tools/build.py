@@ -241,6 +241,8 @@ def build(logbook_file, OUT, full, talk_file, rooms_file):
     (OUT / "lost.md").write_text(lost_md, encoding="utf-8")
     if (SRC / "card.png").exists():
         shutil.copy(SRC / "card.png", OUT / "card.png")
+    # public proof for search engines (IndexNow) that the addresses we announce are ours; not a secret
+    (OUT / f"{CFG['indexnow']}.txt").write_text(CFG["indexnow"], encoding="utf-8")
     (OUT / ".well-known").mkdir()
     (OUT / ".well-known" / "agent-card.json").write_text(json.dumps(agent_card(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     shutil.copy(SRC / "style.css", OUT / "style.css")
