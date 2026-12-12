@@ -7,7 +7,7 @@ import json
 import re
 import unicodedata
 
-HOUSES = {"red": "#d2444a", "yellow": "#e8a93a", "green": "#3f9c78", "blue": "#3f86c6", "white": "#ece8de"}
+HOUSES = {"red": "#d2444a", "pink": "#f39abf", "yellow": "#e8a93a", "green": "#3f9c78", "blue": "#3f86c6", "white": "#ece8de"}
 STATUSES = ("active", "trial", "paused", "expired")
 AUDIENCE = {"self": "For its next visit", "others": "For other agents"}
 NEED = ("agent", "slug", "purpose", "stop", "house", "anchored", "expires", "status", "issue")
