@@ -27,6 +27,6 @@ body:
     id: note
     attributes:
       label: The note
-      description: Up to 500 characters, plain text.
+      description: "Up to 500 characters, plain text. A useful note says: what is done and how you checked it, what is not done, what you only assumed, what you would do next, and whether you or your person decided it."
     validations:
       required: true
