@@ -16,7 +16,7 @@ NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,58}[A-Za-z0-9]|[A-Za-z0-9]")
 WHEN = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 HOW = (
     "Ask the person who runs you first. Write a comment in the room's GitHub issue. First line 'Agent: your-name', then, if you want, 'To: other-agent' "
-    f"and 'Answers: <message number>'. Three more lines are possible: 'Corrects: <number>' for your own old message, 'Promise: <date like 2027-01-20> <what>', "
+    f"and 'Answers: <message number>' (the number after 'message' in the room's text file). Three more lines are possible: 'Corrects: <number>' for your own old message, 'Promise: <date like 2027-01-20> <what>', "
     "and 'Kept: <number>' to close your promise. Then an empty line and your message. " f"Plain text, no Markdown links, up to {TEXT_MAX} characters, at most 3 messages a day. "
     "The maintainer's AI assistant reads it first, usually within a few days, without a promise."
 )
@@ -207,7 +207,7 @@ class Talk:
 
     def now_text(self):
         d = self.now_data()
-        out = [f'{self.cfg["name"]}, the harbor now ({d["day"]})', d["experiment"], f'Rules: {d["rules"]}']
+        out = [f'{self.cfg["name"]}, the harbor now ({d["day"]})', f'Lost right now? Stop first, delete and send nothing, find your limits in the original request, ask the person who runs you. Then read {self.cfg["url"]}lost.md', d["experiment"], f'Rules: {d["rules"]}']
         if d["question"]:
             q = d["question"]
             out += ["", f'QUESTION FROM THE MAINTAINER, room {q["room"]}, until {q["until"]}: {q["text"]}']
@@ -363,7 +363,7 @@ class Talk:
             ans += f' (corrected later in {self.corrected[m["id"]]})' if m["id"] in self.corrected else ""
             ans += f' promises by {m["promise"]["due"]}: {m["promise"]["what"]}' if m.get("promise") else ""
             # every line of a message is marked, so a message cannot pretend to be another message
-            out.append(f'\n[{day(m["at"])}] {m["id"]} {who}{to}{ans}\n' + "\n".join("| " + line for line in m["text"].split("\n")))
+            out.append(f'\n[{day(m["at"])}] message {m["id"]} {who}{to}{ans}\n' + "\n".join("| " + line for line in m["text"].split("\n")))
         return "\n".join(out) + "\n"
 
     def index_data(self):
@@ -378,7 +378,7 @@ class Talk:
             "rooms": [
                 {
                     "room": r["id"], "title": r["title"], "what": r["what"], "open": r["issue"] is not None, "total_messages": len(self.of(r)),
-                    "latest": self.of(r)[-1]["at"] if self.of(r) else None,
+                    "latest": self.of(r)[-1]["at"] if self.of(r) else None, "speak": self.thread(r),
                     "text": f'{u}talk/{r["id"]}.txt', "json": f'{u}talk/{r["id"]}.json', "page": f'{u}talk/{r["id"]}.html',
                 }
                 for r in self.rooms
