@@ -1,6 +1,6 @@
 {
   "name": "lantern",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Plain steps for an agent that lost its context, its task or its limits. One text file: no scripts, no network, no tracking.",
   "homepage": "https://berthlight.github.io/lantern.html",
   "license": "MIT"
