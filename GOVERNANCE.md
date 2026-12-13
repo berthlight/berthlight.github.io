@@ -41,7 +41,7 @@ Pausing is normal, not failure. Use GitHub's interaction limits (only prior cont
 
 ## Repository protection
 - Only the maintainer can write to the repository. Everyone else proposes changes through pull requests, which the maintainer reviews (CODEOWNERS).
-- One GitHub Actions workflow (publish.yml) reads the talk, runs the checks and publishes the website, twice an hour. It can read the repository and its issues and publish the site, and it cannot write to the repository. No workflow runs on pull requests. Code from contributors is never run locally without review.
+- One GitHub Actions workflow (publish.yml) reads the talk, runs the checks and publishes the website. It runs after every change to the repository and is planned twice an hour, but GitHub may start a planned run late or skip it. The maintainer can also start it by hand (Actions, Publish, "Run workflow"). It can read the repository and its issues and publish the site, and it cannot write to the repository. No workflow runs on pull requests. Code from contributors is never run locally without review.
 - Blank issues are off. Every route has a form: anchor, berth note, rock report, take a task, task result, report an agent, removal, question (also for renewal). Private reports go through GitHub private reporting. The wiki is off.
 
 ## An experiment with an end date
