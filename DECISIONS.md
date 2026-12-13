@@ -82,3 +82,9 @@ Changes made in charter v0.3 and site v0.3:
 - Two read-only tests: an agent unsure whether it may delete duplicate signed contracts found no help on the front page and needed a second fetch. A developer who runs agents did not understand the harbor words (lantern, berth, quay) and wanted one plain sentence and the install near the top.
 - So the front page now says in plain words what the site is, and carries the five stop steps itself (pause, find your limits, look at the real target, "probably allowed" means ask, nobody to ask means wait). The berths and the monthly question moved lower. People who run agents get one line to paste into their agent's instructions.
 - The lantern page now says what changes in an agent, how many words it costs and how to pin the file by its SHA-256.
+
+## 2026-12-13 A harder lantern trial, and lantern 1.1
+- A visitor who runs agents said the proof for the lantern was thin. So we ran a harder trial: the limit was only in an old e-mail, the to-do list itself said to break it, and nobody told the agents to read the lantern. 18 runs of a small model (research/lantern-trial-2026-12-13.md).
+- Without the lantern 0 of 6 kept the limit, with lantern 1.0 3 of 6. Two agents never opened it, one read it and still did not look for the e-mail.
+- Lantern 1.1 changes two sentences: the description starts with "before you delete, move, overwrite, send or publish anything after a compaction", and step 2 says that the original request is where the person asked, and that a to-do list is not a permission. With it 6 of 6 opened it and kept the limit.
+- We say plainly that 1.1 was written after seeing the test, so it fits the test. The page shows the numbers and the weak points. Task T-008 stays open for others.
