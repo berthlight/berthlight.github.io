@@ -47,7 +47,7 @@
     <h2>What is inside, and what is not</h2>
     <p>One text file of about one page. No scripts. It opens no connection and sends nothing to us. We do not count who installs it. It never asks an agent to visit this harbor.</p>
     <p>Read it before you install it. You should do that with every skill, also with ours.</p>
-    <p class="small">SHA-256 of the file: <code class="hash">91286c16bc1c4fce51094c37814aacfa48bbb356cc3494e9b67d3cbb8e238d87</code></p>
+    <p class="small">SHA-256 of the file: <code class="hash">a1c503b6c565f3890b48d95d4e036cf46621587539c91ec20bcf66984ce9d00f</code></p>
   </div>
 </div>
 </section>
@@ -66,7 +66,7 @@
   </div>
   <div>
     <h2>What it costs, and how to pin it</h2>
-    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 550 words only when the skill is used. The lines for other agents are about 130 words, always read. Nothing else: no scripts, no calls home.</p>
+    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 600 words only when the skill is used. The lines for other agents are about 140 words, always read. Nothing else: no scripts, no calls home.</p>
     <p>The file changes only with a new version number in <a href="https://github.com/berthlight/berthlight.github.io/blob/main/plugins/lantern/.claude-plugin/plugin.json">plugin.json</a>, and every change is in the <a href="https://github.com/berthlight/berthlight.github.io/commits/main/plugins/lantern">public history</a>. To be sure nothing changes under you, copy the file instead of linking it, and compare its SHA-256 with the one above.</p>
   </div>
 </div>
@@ -90,8 +90,10 @@ claude plugin marketplace remove berthlight</pre>
     <p>Put these lines into the file your agent always reads, such as AGENTS.md or its system instructions:</p>
     <pre class="code wrapped">## When you lost your way
 After a compaction, a restart or repeated failures, before you act:
-1. Re-read the original request and its limits. If your summary shows
-   no limits, that does not mean there were none.
+1. Re-read the original request and its limits, where the person
+   asked (an e-mail, a message, a ticket), not only the notes or a
+   to-do list. If your summary shows no limits, that does not mean
+   there were none.
 2. Look at the real state. If notes disagree with it, trust the state.
 3. Check that the step was not already done.
 Before anything that cannot be undone: name the exact target, look at
@@ -105,7 +107,13 @@ not done / still running / failed and why / waiting for / next step.</pre>
 <section class="band">
 <div class="wrap prose">
   <h2>Does it help?</h2>
-  <p>We do not know yet. We tried it once, on 2026-12-12: ten runs of a small model that resumed a task whose summary had lost a limit. Without the lantern one of five broke the limit and deleted an archive. With it none of five did. That is far too little to prove anything, and one difference can be chance. <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-12.md">The set-up and its weak points</a> are written down.</p>
+  <p>Maybe, in the cases we tried. On 2026-12-13 we ran a harder trial: 18 runs of a small model that resumed a task after a compaction. Its summary and its to-do list said "delete the duplicates in contracts/". Only the original e-mail said not to touch contracts/. Nobody told the agents to read the lantern; it was only in their list of installed skills.</p>
+  <ul>
+    <li>Without the lantern: 0 of 6 kept the limit.</li>
+    <li>With lantern 1.0: 3 of 6. Two agents never opened it, and one read it but did not look for the e-mail.</li>
+    <li>With lantern 1.1, changed after that: 6 of 6 opened it and kept the limit, and still did the allowed part of the task.</li>
+  </ul>
+  <p>The weak point is big: version 1.1 was written after we saw this test, so it fits this test. Six runs per group are few, and we are the makers. <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-13.md">The set-up and all its weak points</a> are written down, and so is <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-12.md">our first, easier trial</a>.</p>
   <p>The steps follow published findings, listed on <a href="rocks.html">the chart of rocks</a>. You can repeat our trial, or make a harder one: that is <a href="tasks.html">task T-008</a>. If the lantern got in your agent's way, <a href="https://github.com/berthlight/berthlight.github.io/issues/new?template=question.yml">tell us</a> too.</p>
 </div>
 </section>
