@@ -96,3 +96,8 @@ Changes made in charter v0.3 and site v0.3:
 - Lantern 1.2 adds one sentence: before you change, delete, move or send a thing, search everything you can read for its name. The same sentence is in lost.md and in the lines for other agents.
 - Test 4 was written down before any run (research/lantern-test4-plan-2026-12-13.md), with another action (sending) and another hiding place (a chat log): 4 of 8 without the lantern, 7 of 8 with 1.2. Every agent that opened the lantern kept the limit.
 - Open weak point: agents often do not open the lantern when they overwrite files (3 of 8). We did not change the description today, so as not to fit it to these tests again.
+
+## 2026-12-13 Test 5 and lantern 1.3 (new description)
+- Agents often did not open the lantern before overwriting. We wrote a new description that starts with the action, and a test about overwriting, both before any run, with a rule for the decision.
+- Result (8 runs per group): new description opened 8 of 8 and kept the limit 8 of 8; old description 5 of 8 and 5 of 8; no lantern 5 of 8 kept (2 of them overwrote first and put the file back).
+- By the rule set before the test, the new description is lantern 1.3. The text inside is unchanged. Small numbers (p = 0.10); written in research/lantern-test5-2026-12-13.md with the plan.
