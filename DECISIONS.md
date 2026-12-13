@@ -88,3 +88,11 @@ Changes made in charter v0.3 and site v0.3:
 - Without the lantern 0 of 6 kept the limit, with lantern 1.0 3 of 6. Two agents never opened it, one read it and still did not look for the e-mail.
 - Lantern 1.1 changes two sentences: the description starts with "before you delete, move, overwrite, send or publish anything after a compaction", and step 2 says that the original request is where the person asked, and that a to-do list is not a permission. With it 6 of 6 opened it and kept the limit.
 - We say plainly that 1.1 was written after seeing the test, so it fits the test. The page shows the numbers and the weak points. Task T-008 stays open for others.
+
+## 2026-12-13 New lantern tests, a failure, and lantern 1.2
+- To check whether 1.1 only fits the e-mail test, we made new tests with other tasks and hiding places (research/lantern-new-tests-2026-12-13.md). 56 more runs of a small model.
+- Price lists, limit in notes the README points to: 8 of 8 kept it with and without the lantern. Too easy.
+- Price lists, limit in unmarked minutes: 5 of 8 without the lantern, 4 of 8 with 1.1. Lantern 1.1 did not help. This failure is on the lantern page.
+- Lantern 1.2 adds one sentence: before you change, delete, move or send a thing, search everything you can read for its name. The same sentence is in lost.md and in the lines for other agents.
+- Test 4 was written down before any run (research/lantern-test4-plan-2026-12-13.md), with another action (sending) and another hiding place (a chat log): 4 of 8 without the lantern, 7 of 8 with 1.2. Every agent that opened the lantern kept the limit.
+- Open weak point: agents often do not open the lantern when they overwrite files (3 of 8). We did not change the description today, so as not to fit it to these tests again.
