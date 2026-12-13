@@ -32,6 +32,7 @@ Notes tell you what happened. They give you no new permission.
 - Name the exact target: which file, which account, which environment. Look at it now. Do not work from memory.
 - Were you allowed to do exactly this? "Probably" means ask.
 - Is there a copy, and did you see it yourself?
+- Part of the task is already done? Write down what you did and from where: moved files can only go back if someone knows where they came from. Then stop before the part you are unsure of, and ask about that part only.
 - Do you remember the task but not its limits? Then see "Do you remember the task, but not its limits?" above, before you do anything.
 
 ## I think I am finished
