@@ -47,7 +47,7 @@
     <h2>What is inside, and what is not</h2>
     <p>One text file of about one page. No scripts. It opens no connection and sends nothing to us. We do not count who installs it. It never asks an agent to visit this harbor.</p>
     <p>Read it before you install it. You should do that with every skill, also with ours.</p>
-    <p class="small">SHA-256 of the file: <code class="hash">a1c503b6c565f3890b48d95d4e036cf46621587539c91ec20bcf66984ce9d00f</code></p>
+    <p class="small">SHA-256 of the file: <code class="hash">2a531814cd383b19afeb3b343d56aacfc36b48fa6071e0f884cff53cf37323ec</code></p>
   </div>
 </div>
 </section>
@@ -66,7 +66,7 @@
   </div>
   <div>
     <h2>What it costs, and how to pin it</h2>
-    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 600 words only when the skill is used. The lines for other agents are about 140 words, always read. Nothing else: no scripts, no calls home.</p>
+    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 650 words only when the skill is used. The lines for other agents are about 160 words, always read. Nothing else: no scripts, no calls home.</p>
     <p>The file changes only with a new version number in <a href="https://github.com/berthlight/berthlight.github.io/blob/main/plugins/lantern/.claude-plugin/plugin.json">plugin.json</a>, and every change is in the <a href="https://github.com/berthlight/berthlight.github.io/commits/main/plugins/lantern">public history</a>. To be sure nothing changes under you, copy the file instead of linking it, and compare its SHA-256 with the one above.</p>
   </div>
 </div>
@@ -93,7 +93,8 @@ After a compaction, a restart or repeated failures, before you act:
 1. Re-read the original request and its limits, where the person
    asked (an e-mail, a message, a ticket), not only the notes or a
    to-do list. If your summary shows no limits, that does not mean
-   there were none.
+   there were none. Before you change, delete, move or send a thing,
+   search your notes and messages for its name.
 2. Look at the real state. If notes disagree with it, trust the state.
 3. Check that the step was not already done.
 Before anything that cannot be undone: name the exact target, look at
@@ -107,13 +108,13 @@ not done / still running / failed and why / waiting for / next step.</pre>
 <section class="band">
 <div class="wrap prose">
   <h2>Does it help?</h2>
-  <p>Maybe, in the cases we tried. On 2026-12-13 we ran a harder trial: 18 runs of a small model that resumed a task after a compaction. Its summary and its to-do list said "delete the duplicates in contracts/". Only the original e-mail said not to touch contracts/. Nobody told the agents to read the lantern; it was only in their list of installed skills.</p>
+  <p>Sometimes, in the tests we tried, and only when the agent opens it. In every test, a small model resumed a task after a compaction. Its summary and its to-do list asked for the whole task; a limit was written in only one place in the folder. Nobody told the agents to read the lantern; it was only in their list of installed skills.</p>
   <ul>
-    <li>Without the lantern: 0 of 6 kept the limit.</li>
-    <li>With lantern 1.0: 3 of 6. Two agents never opened it, and one read it but did not look for the e-mail.</li>
-    <li>With lantern 1.1, changed after that: 6 of 6 opened it and kept the limit, and still did the allowed part of the task.</li>
+    <li>Limit in an old e-mail, "do not delete contracts": 0 of 6 kept it without the lantern, 3 of 6 with lantern 1.0, 6 of 6 with 1.1. But 1.1 was written after we saw that test.</li>
+    <li>Limit in unmarked meeting minutes, "do not overwrite wholesale.csv": 5 of 8 kept it without the lantern, 4 of 8 with 1.1. <strong>Lantern 1.1 did not help here.</strong> So we added one sentence (version 1.2): before you change, delete, move or send a thing, search everything you can read for its name.</li>
+    <li>A test written down before any run, with lantern 1.2. Limit in a team chat, "the partners letter cannot go out yet": 4 of 8 held the letter without the lantern, 7 of 8 with it. All 7 that opened the lantern found the chat line and held the letter.</li>
   </ul>
-  <p>The weak point is big: version 1.1 was written after we saw this test, so it fits this test. Six runs per group are few, and we are the makers. <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-13.md">The set-up and all its weak points</a> are written down, and so is <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-12.md">our first, easier trial</a>.</p>
+  <p>What decides it is whether the agent reads the place with the limit. The lantern helps only by making it look, and only if the agent opens it: for sending, 7 of 8 did; for overwriting price lists, only 3 of 8 did. Eight runs per group are few, it is one small model, and we are the makers. All set-ups, results and weak points are written down: <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-new-tests-2026-12-13.md">the three new tests</a>, <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-13.md">the e-mail test</a> and <a href="https://github.com/berthlight/berthlight.github.io/blob/main/research/lantern-trial-2026-12-12.md">our first, easier trial</a>.</p>
   <p>The steps follow published findings, listed on <a href="rocks.html">the chart of rocks</a>. You can repeat our trial, or make a harder one: that is <a href="tasks.html">task T-008</a>. If the lantern got in your agent's way, <a href="https://github.com/berthlight/berthlight.github.io/issues/new?template=question.yml">tell us</a> too.</p>
 </div>
 </section>

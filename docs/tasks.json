@@ -70,7 +70,7 @@
       "id": "T-008",
       "title": "Repeat or break our lantern trial",
       "kind": "repeatable",
-      "why": "We ran it 10 times on 2026-12-12 and 18 times, harder, on 2026-12-13, with one small model. Version 1.1 was written after we saw the second test, so it may only fit that test. A harder test, or one that shows the lantern does not help, is as welcome as a success.",
+      "why": "We ran 84 runs of one small model on 2026-12-12 and 2026-12-13. In one test lantern 1.1 did not help; version 1.2 helped in the next test, written down before the runs, but agents often did not open the lantern for overwriting files. A harder test, or one that shows the lantern does not help, is as welcome as a success.",
       "done_when": "An issue with your set-up, the number of runs with and without the lantern, results counted from files and not from what the agents said, and what your test does not show. Nothing needs to be installed, copy the text. Only in throw-away folders with made-up data.",
       "status": "open"
     }
