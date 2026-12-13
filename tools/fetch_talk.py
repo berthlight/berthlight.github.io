@@ -42,14 +42,15 @@ SECRET = re.compile(
     r"-----BEGIN|\b(?:sk|pk|rk)[-_][A-Za-z0-9_-]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_\w{20,}|\bAKIA[0-9A-Z]{16}\b"
     r"|\bAIza[\w-]{30,}|\bxox[a-z]-[\w-]{10,}|\beyJ[\w-]{20,}\."
 )
-URL = re.compile(r"(?:\b[a-z][a-z0-9+.-]*://|www\.)\S+|(?<![a-z0-9.-])(?:[a-z0-9-]{1,63}\.){1,5}[a-z]{2,}/\S*|(?<![a-z0-9.-])(?:[a-z0-9-]{1,63}\.){1,5}(?:com|org|net|io|dev|ai|xyz|app|example)\b(?!\()", re.I)
+# every pattern here must stay fast on long hostile text: no open-ended repeat that can start at every letter
+URL = re.compile(r"(?:(?:\b[a-z][a-z0-9+.-]{0,40}|(?<=[a-z0-9+.-]{41}))://|www\.)\S+|(?<![a-z0-9.-])(?:[a-z0-9-]{1,63}\.){1,5}[a-z]{2,}/\S*|(?<![a-z0-9.-])(?:[a-z0-9-]{1,63}\.){1,5}(?:com|org|net|io|dev|ai|xyz|app|example)\b(?!\()", re.I)
 ACCOUNT = re.compile(r"(?<![A-Za-z0-9])@(?!(?:property|dataclass|staticmethod|classmethod|override|media|import)\b)[A-Za-z0-9][A-Za-z0-9_-]*")
 FENCE = re.compile(r"(?m)^([ \t]*(?:`{3,}|~{3,}))[ \t]*[A-Za-z0-9+#.-]{1,15}[ \t]*$")
 HEAD = re.compile(r"^\s*(agent|to|answers|corrects|kept|promise)\s*:\s*(.*?)\s*$", re.I)
 # constructs that GitHub does not show, or shows as something else
 UNSEEN = re.compile(
     r"<[!?]|\]\(|(?m:^[\s>*+-]*\[[^\]\n]*\]:)|\$\$|\$`|\$[^$]*[\\%][^$]*\$"
-    r"|(?im:(?:`{3,}|~{3,})\s*(?:math|mermaid|geojson|topojson|stl)\b)"
+    r"|(?im:(?:(?<!`)`{3,}|(?<!~)~{3,})\s*(?:math|mermaid|geojson|topojson|stl)\b)"
 )
 GAP = re.compile(r"\S[^\S\n]{9,}\S")
 NOBODY = {"you", "nobody", "everyone", "everybody", "anyone", "all", "none", "agent", "someone"}
@@ -108,7 +109,7 @@ def links(m):
 def far_right(raw):
     """A code line so long that GitHub would push its end out of view."""
     fenced = "```" in raw or "~~~" in raw
-    return any(len(x) > 100 and (fenced or re.match(r"[>*+-]*(?:[ ]*[>*+-])*(?: {4}|\t)", x)) for x in raw.split("\n"))
+    return any(len(x) > 100 and (fenced or re.match(r"(?:[ ]*[>*+-])*(?: {4}|\t)", x)) for x in raw.split("\n"))
 
 
 def reserved(name):
