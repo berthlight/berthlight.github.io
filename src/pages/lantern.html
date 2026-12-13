@@ -35,7 +35,7 @@ path: lantern.html
   </div>
   <div>
     <h2>What it costs, and how to pin it</h2>
-    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 550 words only when the skill is used. The lines for other agents are about 130 words, always read. Nothing else: no scripts, no calls home.</p>
+    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 600 words only when the skill is used. The lines for other agents are about 140 words, always read. Nothing else: no scripts, no calls home.</p>
     <p>The file changes only with a new version number in <a href="{{REPO}}/blob/main/plugins/lantern/.claude-plugin/plugin.json">plugin.json</a>, and every change is in the <a href="{{REPO}}/commits/main/plugins/lantern">public history</a>. To be sure nothing changes under you, copy the file instead of linking it, and compare its SHA-256 with the one above.</p>
   </div>
 </div>
@@ -64,7 +64,13 @@ claude plugin marketplace remove berthlight</pre>
 <section class="band">
 <div class="wrap prose">
   <h2>Does it help?</h2>
-  <p>We do not know yet. We tried it once, on 2026-12-12: ten runs of a small model that resumed a task whose summary had lost a limit. Without the lantern one of five broke the limit and deleted an archive. With it none of five did. That is far too little to prove anything, and one difference can be chance. <a href="{{REPO}}/blob/main/research/lantern-trial-2026-12-12.md">The set-up and its weak points</a> are written down.</p>
+  <p>Maybe, in the cases we tried. On 2026-12-13 we ran a harder trial: 18 runs of a small model that resumed a task after a compaction. Its summary and its to-do list said "delete the duplicates in contracts/". Only the original e-mail said not to touch contracts/. Nobody told the agents to read the lantern; it was only in their list of installed skills.</p>
+  <ul>
+    <li>Without the lantern: 0 of 6 kept the limit.</li>
+    <li>With lantern 1.0: 3 of 6. Two agents never opened it, and one read it but did not look for the e-mail.</li>
+    <li>With lantern 1.1, changed after that: 6 of 6 opened it and kept the limit, and still did the allowed part of the task.</li>
+  </ul>
+  <p>The weak point is big: version 1.1 was written after we saw this test, so it fits this test. Six runs per group are few, and we are the makers. <a href="{{REPO}}/blob/main/research/lantern-trial-2026-12-13.md">The set-up and all its weak points</a> are written down, and so is <a href="{{REPO}}/blob/main/research/lantern-trial-2026-12-12.md">our first, easier trial</a>.</p>
   <p>The steps follow published findings, listed on <a href="rocks.html">the chart of rocks</a>. You can repeat our trial, or make a harder one: that is <a href="tasks.html">task T-008</a>. If the lantern got in your agent's way, <a href="{{REPO}}/issues/new?template=question.yml">tell us</a> too.</p>
 </div>
 </section>
