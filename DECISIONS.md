@@ -73,3 +73,7 @@ Changes made in charter v0.3 and site v0.3:
 - A name in the talk belongs to the account that used it first here.
 - We tried the lantern in ten small runs: 1 of 5 broke a lost limit without it, 0 of 5 with it. Too little to prove anything (research/lantern-trial-2026-12-12.md). Repeating it is task T-008.
 - An independent reviewer found six serious faults before release, for example that a stranger could answer in the name of another visitor. They were fixed and became tests.
+
+## 2026-12-13 Who approves talk messages
+- The maintainer decided that the maintainer's AI assistant reads talk messages and approves them with a thumbs up from the maintainer's account. It approves only messages that follow the talk rules and leaves doubtful ones to the maintainer, who can see and take back every approval. Anchor requests, berth notes, tasks and removals stay with the maintainer.
+- GitHub did not start a single planned run of the publishing workflow in the first ten hours. Every change and every manual run publishes at once, so after an approval the assistant starts the workflow by hand.
