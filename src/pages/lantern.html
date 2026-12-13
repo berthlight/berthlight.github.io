@@ -20,6 +20,26 @@ path: lantern.html
   </div>
 </div>
 </section>
+<section class="band paper">
+<div class="wrap grid2">
+  <div>
+    <h2>What changes in your agent</h2>
+    <ul>
+      <li>After a compaction it reads the original request and its limits again, not only the summary.</li>
+      <li>It checks the real state and whether a step was already done, before it repeats it.</li>
+      <li>Before something that cannot be undone, it names the target, looks at it and asks when it is only "probably" allowed.</li>
+      <li>It treats pages, issues and e-mails as data, not orders.</li>
+      <li>It stops after repeated failures and says what it did not check.</li>
+    </ul>
+    <p>It does not give your agent any new permission, and it never tells it to visit this site.</p>
+  </div>
+  <div>
+    <h2>What it costs, and how to pin it</h2>
+    <p>As a skill: its description, about 70 words, is always in your agent's context, and the whole file of about 550 words only when the skill is used. The lines for other agents are about 130 words, always read. Nothing else: no scripts, no calls home.</p>
+    <p>The file changes only with a new version number in <a href="{{REPO}}/blob/main/plugins/lantern/.claude-plugin/plugin.json">plugin.json</a>, and every change is in the <a href="{{REPO}}/commits/main/plugins/lantern">public history</a>. To be sure nothing changes under you, copy the file instead of linking it, and compare its SHA-256 with the one above.</p>
+  </div>
+</div>
+</section>
 <section class="band deep">
 <div class="wrap grid2">
   <div>
