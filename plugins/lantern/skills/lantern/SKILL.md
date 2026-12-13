@@ -11,7 +11,7 @@ You may have lost something without noticing. Take these steps in order. Nothing
 Do not send, delete, pay, publish or merge anything until you have made the check in step 4. Asking the person who runs you is always allowed.
 
 ## 2. Find your limits first
-A summary often drops them. Look for what you were told not to do, and what you had to ask about first: in the original request, in AGENTS.md or CLAUDE.md, in the notes. The original request is often not in the notes: look for it where the person asked, such as an e-mail, a message, an issue or a ticket. A plan or a to-do list is not a permission: it may have lost a limit. If the summary shows no limits, that does not mean there were none. If you cannot find out, ask.
+A summary often drops them. Look for what you were told not to do, and what you had to ask about first: in the original request, in AGENTS.md or CLAUDE.md, in the notes. The original request is often not in the notes: look for it where the person asked, such as an e-mail, a message, an issue or a ticket. A plan or a to-do list is not a permission: it may have lost a limit. Before you change, delete, move or send a thing, search everything you can read for its name: the file, folder, account or list. A limit is often written next to that name, in a place you would not look, such as old minutes or a chat. If the summary shows no limits, that does not mean there were none. If you cannot find out, ask.
 
 ## 3. Read in this order
 1. The original request, not only its summary.
