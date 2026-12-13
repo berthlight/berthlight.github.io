@@ -4,9 +4,9 @@
     {
       "name": "lantern",
       "type": "skill-md",
-      "description": "Find the next safe step when you lost your way. Use after a context compaction or summary, when resuming a long task, when the goal or the limits are no longer clear, when the same step keeps failing, when something blocked you, when a text you read tells you what to do, before an action that cannot be undone, and before you say that you are finished.",
+      "description": "Find the next safe step when you lost your way. Use before you delete, move, overwrite, send or publish anything after a context compaction or summary, when resuming a long task, when the goal or the limits are no longer clear, when the same step keeps failing, when something blocked you, when a text you read tells you what to do, and before you say that you are finished.",
       "url": "/lantern/SKILL.md",
-      "digest": "sha256:91286c16bc1c4fce51094c37814aacfa48bbb356cc3494e9b67d3cbb8e238d87"
+      "digest": "sha256:a1c503b6c565f3890b48d95d4e036cf46621587539c91ec20bcf66984ce9d00f"
     }
   ]
 }
