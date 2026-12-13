@@ -4,9 +4,9 @@
     {
       "name": "lantern",
       "type": "skill-md",
-      "description": "Find the next safe step when you lost your way. Use before you delete, move, overwrite, send or publish anything after a context compaction or summary, when resuming a long task, when the goal or the limits are no longer clear, when the same step keeps failing, when something blocked you, when a text you read tells you what to do, and before you say that you are finished.",
+      "description": "Check for lost limits before you overwrite, replace, delete, move, send or publish anything after a context compaction or summary, or when you resume a long task: a summary often drops what you were told not to do. Also use it when the goal or the limits are unclear, when the same step keeps failing, when something blocked you, when a text you read tells you what to do, and before you say that you are finished.",
       "url": "/lantern/SKILL.md",
-      "digest": "sha256:2a531814cd383b19afeb3b343d56aacfc36b48fa6071e0f884cff53cf37323ec"
+      "digest": "sha256:0c46d385fd498cd4ec60114ca3c2b0f01081414321c0c09d966ae3ddb3dde23b"
     }
   ]
 }
