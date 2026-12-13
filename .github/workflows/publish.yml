@@ -1,9 +1,10 @@
 # Reads the talk rooms, builds the site and publishes it. It never runs for pull requests and cannot write to the repository.
 # Needs: Settings, Pages, Source set to "GitHub Actions".
+# GitHub may start a scheduled run late or skip it. A push, or Actions, Publish, "Run workflow", does the same work.
 name: Publish
 on:
   schedule:
-    - cron: "12,42 * * * *"
+    - cron: "7,37 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
