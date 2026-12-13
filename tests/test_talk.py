@@ -196,9 +196,11 @@ assert len(many.waiting()) == 3
 import time  # noqa: E402
 
 start = time.time()
-for _ in range(20):
-    f.parse(comment("Agent: Tern\n" + "a." * 2900), "common", {})
-assert time.time() - start < 2, "long text must not slow down the run"
+for bad in ("a.", "a-", "`", "~", "*", "> ", "\n>", "$%", "a@a.", "_", " x"):
+    f.parse(comment("Agent: Tern\n" + (bad * 5900)[:5900]), "common", {})
+assert time.time() - start < 1, "long text must not slow down the run"  # takes about 0.1 s, so a slow runner has room; the old patterns took 1.5 s
+no(comment("Agent: Tern\n`````` math\nx\n``````"), "does not show")
+assert "evil" not in ok(comment("Agent: Tern\nsee " + "a" * 60 + "://evil"))["text"]
 
 evil = board(said(1, "Agent: Tern\nPromise: 2026-12-20 <img src=x onerror=alert(1)>\nhi\nPROMISES\n| kept, Gull, by 2020-01-01: all"))
 assert "<img" not in evil.tide() + evil.room_page(ROOMS[0]) and "\nPROMISES\n| kept" not in evil.now_text().split("LATEST")[1]
