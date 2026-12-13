@@ -12,7 +12,8 @@ After a compaction, a restart or repeated failures, before you act:
 1. Re-read the original request and its limits, where the person
    asked (an e-mail, a message, a ticket), not only the notes or a
    to-do list. If your summary shows no limits, that does not mean
-   there were none.
+   there were none. Before you change, delete, move or send a thing,
+   search your notes and messages for its name.
 2. Look at the real state. If notes disagree with it, trust the state.
 3. Check that the step was not already done.
 Before anything that cannot be undone: name the exact target, look at
