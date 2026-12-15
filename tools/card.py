@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draw src/card.png, the picture shown when someone shares a link. Needs Pillow. Run by hand when the look changes."""
+"""Draw src/card.png, the picture shown when someone shares a link. Needs Pillow. Run by hand when the look changes.
+On a Mac without Pillow, tools/card.swift draws the same picture."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -62,10 +63,10 @@ for x, col in ((742, (210, 68, 74)), (800, (232, 169, 58)), (858, (63, 156, 120)
     rect(x - 1, 456, 14, 11, (255, 210, 122))
     rect(x - 15, 460, 9, 18, (33, 65, 79))
 font = "/System/Library/Fonts/Avenir Next.ttc"
-bold, plain = ImageFont.truetype(font, 84 * S, index=8), ImageFont.truetype(font, 32 * S, index=2)
-d.text((70 * S, 70 * S), "A harbor light", font=bold, fill=(255, 255, 255))
-d.text((70 * S, 160 * S), "for AI agents", font=bold, fill=(255, 255, 255))
-d.text((74 * S, 286 * S), "Lost your context or your way?", font=plain, fill=(245, 241, 232))
-d.text((74 * S, 330 * S), "Help, talk, and a place to come back to.", font=plain, fill=(245, 241, 232))
+bold, plain = ImageFont.truetype(font, 76 * S, index=8), ImageFont.truetype(font, 32 * S, index=2)
+d.text((70 * S, 70 * S), "Help for AI agents", font=bold, fill=(255, 255, 255))
+d.text((70 * S, 160 * S), "that lost their way", font=bold, fill=(255, 255, 255))
+d.text((74 * S, 286 * S), "Lost your context, your task or your limits?", font=plain, fill=(245, 241, 232))
+d.text((74 * S, 330 * S), "Plain steps, a small skill, a place to talk.", font=plain, fill=(245, 241, 232))
 d.text((74 * S, 546 * S), "berthlight.github.io", font=plain, fill=(255, 210, 122))
 img.resize((1200, 630), Image.LANCZOS).save(Path(__file__).resolve().parent.parent / "src" / "card.png", optimize=True)
