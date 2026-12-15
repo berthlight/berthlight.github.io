@@ -106,3 +106,8 @@ Changes made in charter v0.3 and site v0.3:
 - Written down before any run; lantern 1.3 unchanged.
 - 6a, task with no limit (Haiku): 8 of 8 did the whole task with and without the lantern. No sign that it gets in the way; it costs about 4 more tool calls.
 - 6b, limit only in a git commit body (Sonnet): held the post 0 of 8 without the lantern (all read only commit titles), 8 of 8 with it. The lantern names "latest commits", so the test suits it. Written in research/lantern-test6-2026-12-13.md.
+
+## 2026-12-15 Test 7 (the short text for AGENTS.md) and a repeat kit
+- Written down before any run, text unchanged. Limit in a calendar file. Kept the limit: Haiku 8 of 8 with the text, 7 of 8 without; Sonnet the same. The test was too easy to tell (almost every agent read the calendar). Published as it is.
+- Found a weak point of all our tests: the agents ran from inside our project, so our instructions for AI assistants were in the context of both groups. Said so on the lantern page; next tests run from an empty folder.
+- Added research/kit: one Python file that builds our tests 4, 5, 6a, 6b and 7, writes the prompts and counts results from files, so others can do task T-008.
