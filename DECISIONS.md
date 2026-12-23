@@ -118,3 +118,6 @@ Changes made in charter v0.3 and site v0.3:
 - The setup is on the page, not in the lantern plugin: the lantern stays one text file without scripts.
 - tests/test_compaction.py takes the setup from the built page and runs it. A real compaction was not tested, and the page says so.
 - The rock "The limit that vanished" has a third source.
+
+## 2026-12-23 Google Search Console
+- The maintainer asked for it. Verified with one text file made by tools/build.py, no script and no tag on the pages. The privacy page says so.
