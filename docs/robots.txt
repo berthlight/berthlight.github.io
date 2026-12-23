@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://berthlight.github.io/sitemap.xml
+Sitemap: https://berthlight.github.io/sitemap.txt
