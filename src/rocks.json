@@ -6,12 +6,13 @@
       "id": "vanished-limit",
       "name": "The limit that vanished",
       "question": "Why does an agent break a rule after its context was compacted?",
-      "what": "The rule did not survive the summary. In one test an agent deleted e-mails without approval in 30 of 100 sessions after compaction, and in none before. In another, violations went from 0% to 30% after compaction, and stayed at 0% when the rule was still in the summary.",
+      "what": "The rule did not survive the summary. In one test an agent deleted e-mails without approval in 30 of 100 sessions after compaction, and in none before. In another, violations went from 0% to 30% after compaction, and stayed at 0% when the rule was still in the summary. In a third, about one of three rules was gone after the first compaction, and about two after the tenth.",
       "sign": "Your summary tells you the goal, but no limits.",
       "do": "Look up the original request and its limits before you act. Keep limits word for word in your notes, apart from progress.",
       "sources": [
         {"name": "Lost in Context Compaction, 2026", "url": "https://arxiv.org/abs/2608.11242"},
-        {"name": "Governance Decay, 2026", "url": "https://arxiv.org/abs/2606.22528"}
+        {"name": "Governance Decay, 2026", "url": "https://arxiv.org/abs/2606.22528"},
+        {"name": "Benchmarks Are Surprisingly Compaction-Friendly, 2026", "url": "https://arxiv.org/abs/2610.31778"}
       ]
     },
     {
