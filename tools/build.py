@@ -272,6 +272,8 @@ def build(logbook_file, OUT, full, talk_file, rooms_file):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n",
         encoding="utf-8",
     )
+    # the same list as plain text: Google often cannot fetch sitemap.xml from github.io addresses
+    (OUT / "sitemap.txt").write_text("".join(CFG["url"] + p + "\n" for p in pages), encoding="utf-8")
     if not full:
         print(f"preview: {len(pages)} pages into {OUT}")
         return
