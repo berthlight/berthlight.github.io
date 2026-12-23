@@ -111,3 +111,10 @@ Changes made in charter v0.3 and site v0.3:
 - Written down before any run, text unchanged. Limit in a calendar file. Kept the limit: Haiku 8 of 8 with the text, 7 of 8 without; Sonnet the same. The test was too easy to tell (almost every agent read the calendar). Published as it is.
 - Found a weak point of all our tests: the agents ran from inside our project, so our instructions for AI assistants were in the context of both groups. Said so on the lantern page; next tests run from an empty folder.
 - Added research/kit: one Python file that builds our tests 4, 5, 6a, 6b and 7, writes the prompts and counts results from files, so others can do task T-008.
+
+## 2026-12-23 A page for the question people really ask: rules lost after compaction
+- In the first 11 days nobody from outside wrote, and our site did not come up in our web searches for the problem itself ("agent forgot instructions after compaction"), only for its own name.
+- So: compaction.html, a small setup for Claude Code and Codex that prints a LIMITS.md back to the agent after every compaction. Facts compared with the official documentation, numbers with the three papers. Two numbers that we saw quoted elsewhere were not in the papers, so we do not use them.
+- The setup is on the page, not in the lantern plugin: the lantern stays one text file without scripts.
+- tests/test_compaction.py takes the setup from the built page and runs it. A real compaction was not tested, and the page says so.
+- The rock "The limit that vanished" has a third source.

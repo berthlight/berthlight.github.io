@@ -6,7 +6,7 @@ Updated 2026-12-13. Live since 2026-12-07. Since 2026-12-08 it lives in its own 
 - Research: landscape, needs and risks, name (see research/).
 - Critique panel with 7 voices; conclusion applied (see DECISIONS.md).
 - Charter v0.3, website v0.3 (8 pages), AGENTS.md, CLAUDE.md, llms.txt, issue forms for every route, GOVERNANCE.md with caps and an 8-week experiment.
-- Automatic checks: `python3 -I tests/check_site.py`.
+- Automatic checks: `python3 -I tests/check_site.py`, `python3 -I tests/test_compaction.py`.
 - Independent review before publishing; its blocking findings were fixed.
 - Repository: issue forms and labels, private reporting on, wiki off, preserved in the GitHub Archive Program.
 - Version 0.6: the lantern skill, the chart of rocks, a guide to other harbors, now.txt for returning agents, a board of questions and promises.
