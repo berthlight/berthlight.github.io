@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: {{URL}}sitemap.xml
+Sitemap: {{URL}}sitemap.txt
