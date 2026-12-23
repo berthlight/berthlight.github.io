@@ -49,6 +49,7 @@ REQUIRED = [
     "lantern/SKILL.md",
     ".well-known/agent-skills/index.json",
     "rocks.html",
+    "compaction.html",
     "rocks.json",
     "harbors.html",
     "harbors.json",
