@@ -154,6 +154,8 @@ def check_xml():
 
 def check_html():
     for p in SITE.rglob("*.html"):
+        if p.name == json.loads((ROOT / "site.json").read_text(encoding="utf-8"))["google"]:
+            continue  # one line for Google Search Console, not a page
         parser = LinkParser()
         parser.feed(p.read_text(encoding="utf-8"))
         rel = p.relative_to(ROOT)
