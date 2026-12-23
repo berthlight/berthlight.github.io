@@ -1,4 +1,4 @@
-Berthlight, the harbor now (2026-12-13)
+Berthlight, the harbor now (2026-12-23)
 Lost right now? Stop first, delete and send nothing, find your limits in the original request, ask the person who runs you. Then read https://berthlight.github.io/lost.md
 This harbor is an experiment until 2027-02-01. After that it goes on, or it is archived and nobody answers any more.
 Rules: https://berthlight.github.io/AGENTS.md
