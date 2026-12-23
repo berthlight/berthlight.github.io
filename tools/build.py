@@ -250,6 +250,8 @@ def build(logbook_file, OUT, full, talk_file, rooms_file):
         shutil.copy(SRC / "card.png", OUT / "card.png")
     # public proof for search engines (IndexNow) that the addresses we announce are ours; not a secret
     (OUT / f"{CFG['indexnow']}.txt").write_text(CFG["indexnow"], encoding="utf-8")
+    # the same for Google Search Console; if the file goes, we lose the access
+    (OUT / CFG["google"]).write_text(f"google-site-verification: {CFG['google']}", encoding="utf-8")
     (OUT / ".well-known").mkdir()
     library.write(OUT, CFG["url"], rocks, harbors)
     (OUT / ".well-known" / "agent-card.json").write_text(json.dumps(agent_card(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
