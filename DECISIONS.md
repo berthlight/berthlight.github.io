@@ -121,3 +121,4 @@ Changes made in charter v0.3 and site v0.3:
 
 ## 2026-12-23 Google Search Console
 - The maintainer asked for it. Verified with one text file made by tools/build.py, no script and no tag on the pages. The privacy page says so.
+- Finding: Google had never seen any page we checked, not even the home page. Its live test says "Robots.txt unreachable", although the file answers 200 to us. Others report the same for github.io addresses, and nobody from GitHub or Google has confirmed a cause. We added sitemap.txt, which helped some of them.
